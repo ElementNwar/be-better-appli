@@ -1,0 +1,72 @@
+const IMAGES_EV=!0,CHALL={liberty:{n:"Liberty",km:10,env:1,obf:1,format:"Seul ou en groupe",detail:"Sans podium"},squad:{n:"Squad",km:10,env:1,obf:1,format:"Équipe de 4",detail:"Un boudin de 30 kg à porter ensemble, sans podium"},sprint:{n:"Sprint",obstacles:60,format:"Seul",detail:"30 minutes pour franchir un maximum d’obstacles"},duo:{n:"Duo",km:10,env:1,obstacles:40,format:"Binôme homme-femme",detail:"Obstacle raté : 15 burpees ou ramper. Arrivée à deux"},open:{n:"Open",km:10,env:1,obstacles:40,format:"Seul",detail:"Obstacle raté : 15 burpees ou ramper"},ryder:{n:"Ryder",km:15,env:1,obstacles:40,velo:1,format:"Seul, tout à vélo",detail:"Obstacle raté : 15 burpees ou ramper"},elite:{n:"Elite",km:20,env:1,obstacles:80,majeur:!0,format:"Seul",detail:"Obstacle raté : 15 burpees ou ramper"},gladiator:{n:"Gladiator",km:30,env:1,obstacles:120,majeur:!0,format:"Seul",detail:"Obstacle raté : 15 burpees ou ramper. Au-delà de 6 h, médaille mais pas de classement"},ultima:{n:"Ultima",km:75,env:1,obstacles:240,velo:2,majeur:!0,format:"Seul, course et vélo",detail:"Obstacle raté : 15 burpees ou ramper. Trois passages à vélo, 4 h au plus sur cette partie"}},TRI={sprint:{n:"Sprint",format:"Seul",detail:"300 m de natation, 20 km de VTT, 6 km de course",prix:"20 000 FCFA",prix2:"30 000 FCFA"},long:{n:"Long",format:"Seul",detail:"1 100 m de natation, 35 km de VTT, 12 km de course",prix:"30 000 FCFA",prix2:"45 000 FCFA"},sprintr:{n:"Sprint en relais",format:"Équipe",detail:"300 m de natation, 20 km de VTT, 6 km de course",prix:"55 000 FCFA par équipe",prix2:"80 000 FCFA"},longr:{n:"Long en relais",format:"Équipe",detail:"1 100 m de natation, 35 km de VTT, 12 km de course",prix:"80 000 FCFA par équipe",prix2:"120 000 FCFA"}};window.BB_CAT=(id,cat)=>{var _a;const C=(_a=window.BB_EV[id])==null?void 0:_a.cats;if(!C)return{};const c=C[cat]||{},o={cat:cat||null,categorie:c.n||null};for(const k of["km","env","obstacles","obf","format","detail","velo","majeur","prix","prix2"])o[k]=c[k]??null;return o},window.BB_EV={beachrun:{nom:"Beach Run with Cheick Power",date:"2027-01-02",heure:"16:30",km:5,lieu:"Les Marines de Babhina Plage, Assinie",affiche:"affiches/beachrun.webp",type:"reprise",ordre:9,infos:`Organisé par Core Fitness
+Prix non indiqué sur l’affiche`},runtheyear:{nom:"2027 Run The Year",date:"2027-01-03",heure:"08:00",km:7,lieu:"Parc Dominique Ouattara, Riviera",gps:[-3.95162,5.34544],prix:"Gratuit",site:"https://docs.google.com/forms/d/e/1FAIpQLSfu0A1LEdZ5te9JlxcU3LDRJSZaSbbrO2dORI-pNuWa6I8gfQ/viewform",affiche:"affiches/runtheyear.webp",type:"reprise",ordre:9,infos:`Départ : Parc Dominique Ouattara, Riviera
+Arrivée : Cocody
+Organisé par Team 225 SC avec Lisa Myriam`},runbike:{nom:"Run and Bike",date:"2027-01-31",heure:"09:00",km:15.75,tours:3,categorie:"En duo",lieu:"CNRA, Port-Bouët",gps:[-3.842034,5.281612],acces:{gps:[-3.858901,5.23754],d:"Itinéraire jusqu’au dépôt Yassine, puis suis les flèches AS Chronos. La piste proposée ensuite par Google Maps n’existe pas."},prix:"35 000 FCFA par équipe, puis 45 000 FCFA à l’approche de la course",prix2:null,limite:null,paye:"Wave ou Orange Money",site:"https://aschronos.com/Evenements?c=run-bike-jan-2027",affiche:"affiches/runbike.webp",type:"duo",ordre:2,deroule:[["7 h à 8 h","Retrait des kits"],["8 h 45","Présence sur la ligne"],["9 h","Départ"]],matn:{velo:"Un seul pour vous deux. Électrique interdit.",casque:"Conseillé, pas obligatoire."},matp:{certif:{n:"Certificat de bonne condition physique",d:"Sous ta responsabilité, précise l’organisateur."}},infos:`AS Chronos Run & Bike, 4e édition
+L’affiche annonce 18 km, le site officiel 15,75 km : 3 tours de 5,25 km
+Terrain plat, piste en latérite
+Vous échangez le vélo quand vous voulez, à l’arrêt ou de main à main, et passez la ligne ensemble
+Puce à la cheville, à rendre à l’arrivée
+Ravitaillement et médaille compris
+Retrait des kits possible aussi chez Evolve le jeudi 28 janvier
+Courses enfants le samedi 30 janvier
+Téléphone : 07 49 55 13 27 ou 07 07 20 15 93`},challenger:{nom:"Challenger Race",date:"2027-04-04",obstacles:null,km:null,categorie:null,majeur:null,dates:"3 et 4 avril 2027",cats:CHALL,lieu:"Forêt de N’Ganda N’Ganda, Assinie",site:"https://www.challenger-race.run",ouvre:"Prévente annoncée pour bientôt",liens:[["Guide des athlètes","https://challenger-race.run/documents"]],affiche:"affiches/challenger.webp",type:"course",ordre:3,infos:`L’événement dure deux jours : 3 et 4 avril 2027
+Le jour et l’heure de chaque catégorie ne sont pas encore publiés
+Distances et obstacles donnés comme approximatifs par l’organisateur
+Organisé par Adrenaline
+WhatsApp de l’organisateur : 07 47 44 41 11`}},Object.assign(window.BB_EV,{runbikekids:{nom:"Run & Bike Kids",date:"2027-01-30",heure:"15:00",categorie:"En duo, 6 à 14 ans",jeunes:!0,lieu:"CNRA, Port-Bouët",gps:[-3.842034,5.281612],acces:{gps:[-3.858901,5.23754],d:"Itinéraire jusqu’au dépôt Yassine, puis suis les flèches AS Chronos. La piste proposée ensuite par Google Maps n’existe pas."},prix:"20 000 FCFA par équipe, puis 30 000 FCFA à l’approche de la course",prix2:null,limite:null,paye:"Wave ou Orange Money",site:"https://aschronos.com/Evenements?c=run-bike-kids-jan-2027",affiche:"affiches/runbike-kids.webp",type:"duo",ordre:9,deroule:[["13 h à 14 h","Retrait des kits"],["14 h 45","Présence sur la ligne"],["15 h","Départ 12-14 ans"],["15 h 20","Départ 9-11 ans"],["15 h 30","Départ 6-8 ans"]],infos:`AS Chronos
+12-14 ans : 8,4 km ; 9-11 ans : 4,2 km ; 6-8 ans : 2,1 km
+Téléphone : 07 49 55 13 27 ou 07 07 20 15 93`},akwabatrail:{long:!0,logo:!0,nom:"Akwaba Trail",date:"2027-02-07",lieu:"Orbaff",type:"course",ordre:9,site:"https://www.ivoiretrail.com/events/60",ouvre:"Inscriptions annoncées pour bientôt",affiche:"affiches/trail-akwaba.webp",infos:`Manche 1 sur 6 du championnat Ivoire Trail 2027
+Organisé par Ivoire Trail
+Distances et prix 2027 pas encore publiés
+Inscriptions annoncées pour bientôt
+WhatsApp : 07 03 54 54 54`,heure:"08:00"},akoulanta:{nom:"AkouLanta",date:"2027-02-13",heure:"09:15",categorie:"Par équipes, dès 15 ans, et enfants de 4 à 14 ans",lieu:"La Maison d’Akoula, Assinie-Mafia",prix:"35 000 FCFA dès 15 ans, 15 000 FCFA de 4 à 14 ans",ferme:"2027-02-07",site:"https://cracrugbyabidjan.com/event-details/akoulanta-2027",affiche:"affiches/akoulanta.webp",type:"reprise",ordre:9,deroule:[["9 h 15","Arrivée et traversée en bateau"],["10 h","Début des épreuves"],["13 h","Buffet sur la plage"],["15 h","Touch rugby"],["17 h","Fin"]],infos:`3e édition, organisée par le Cocody Rugby Abidjan Club
+Ouvert aux non-membres, places limitées
+Inscription et paiement jusqu’au 7 février
+Téléphone : 07 20 00 85 88`},vttkids:{nom:"VTT Kids",date:"2027-03-14",categorie:"VTT, 6 à 14 ans",jeunes:!0,lieu:"Assinie",prix:"8 000 FCFA par enfant",prix2:"10 000 FCFA",limite:"2027-03-03",paye:"Wave ou Orange Money",site:"https://aschronos.com/Evenements?c=vtt-kids-mar-2027",type:"reprise",ordre:9,infos:`AS Chronos
+6-8 ans : 4 km ; 9-11 ans : 8 km ; 12-14 ans : 16 km
+Horaires à venir
+Téléphone : 07 49 55 13 27 ou 07 07 20 15 93`},marathondesfous:{nom:"Marathon des Fous",date:"2027-03-27",fin:"2027-03-29",km:75,categorie:"Course à étapes, 3 jours",lieu:"Tiassalé",prix:"60 000 FCFA",paye:"Wave ou Orange Money",site:"https://aschronos.com/Evenements?c=marathon-des-fous-2027",type:"course",ordre:9,infos:`AS Chronos
+75 km en 3 étapes sur 3 jours, du 27 au 29 mars, en semi-autonomie
+Tu portes ton équipement ; l’organisation fournit l’eau et le bivouac
+Horaires à venir
+Téléphone : 07 49 55 13 27 ou 07 07 20 15 93`},triathlonkids:{nom:"Triathlon Kids",date:"2027-04-17",categorie:"Natation, VTT, course, 6 à 14 ans",jeunes:!0,lieu:"Mélékoukro",prix:"20 000 FCFA par enfant",prix2:"30 000 FCFA",limite:"2027-04-07",paye:"Wave ou Orange Money",site:"https://aschronos.com/Evenements?c=triathlon-kids-avr-2027",type:"reprise",ordre:9,infos:`AS Chronos
+6-8 ans : 50 m, 3 km, 0,6 km
+9-11 ans : 100 m, 6 km, 1,2 km
+12-14 ans : 150 m, 9 km, 1,8 km
+Horaires à venir
+Téléphone : 07 49 55 13 27 ou 07 07 20 15 93`},triathlon:{long:!0,nom:"Triathlon AS Chronos",date:"2027-04-18",categorie:null,cats:TRI,lieu:"Mélékoukro",prix:null,prix2:null,limite:"2027-04-07",paye:"Wave ou Orange Money",site:"https://aschronos.com/Evenements?c=triathlon-avr-2027",type:"course",ordre:9,infos:`Sprint : 300 m de natation, 20 km de VTT, 6 km de course
+Long : 1 100 m de natation, 35 km de VTT, 12 km de course
+Équipe relais : Sprint 55 000 FCFA, Long 80 000 FCFA, puis 80 000 et 120 000 FCFA dès le 8 avril
+Horaires à venir
+Téléphone : 07 49 55 13 27 ou 07 07 20 15 93`},trailaventure:{long:!0,logo:!0,nom:"Trail de l’Aventure",date:"2027-04-25",lieu:"CNRA",type:"course",ordre:9,site:"https://www.ivoiretrail.com/events/61",ouvre:"Inscriptions annoncées pour bientôt",affiche:"affiches/trail-aventure.webp",infos:`Manche 2 sur 6 du championnat Ivoire Trail 2027
+Horaire à venir
+Organisé par Ivoire Trail
+Distances et prix 2027 pas encore publiés
+Inscriptions annoncées pour bientôt
+WhatsApp : 07 03 54 54 54`},backyard:{long:!0,nom:"Backyard Ultra Abidjan",date:"2027-05-16",heure:"15:00",categorie:"Dernier coureur en piste",lieu:"Abidjan, lieu exact à confirmer",site:"https://backyardultraabidjan.com/",type:"course",ordre:9,liens:[["Page officielle de la date","https://bigsbackyardultra.com/races/backyard-ultra-abidjan/"]],infos:`Une boucle de 6,7 km à finir chaque heure, jusqu’au dernier coureur
+200 places
+Date donnée par Big’s Backyard Ultra ; le site d’Abidjan affiche encore 2026
+Prix pas encore publié
+Contact : backyardultraabidjan@gmail.com`},vttrelaiskids:{nom:"VTT Relais Kids",date:"2027-06-12",categorie:"VTT par équipes, jeunes",jeunes:!0,lieu:"CNRA, Port-Bouët",gps:[-3.842034,5.281612],acces:{gps:[-3.858901,5.23754],d:"Itinéraire jusqu’au dépôt Yassine, puis suis les flèches AS Chronos. La piste proposée ensuite par Google Maps n’existe pas."},prix:"20 000 FCFA par équipe",prix2:"30 000 FCFA",limite:"2027-06-02",paye:"Wave ou Orange Money",site:"https://aschronos.com/Evenements?c=vtt-relais-kids-2027",type:"reprise",ordre:9,infos:`AS Chronos
+Distances, âges et horaires à venir
+Téléphone : 07 49 55 13 27 ou 07 07 20 15 93`},vttrelais:{nom:"VTT Relais",date:"2027-06-13",categorie:"VTT par équipes, adultes",lieu:"CNRA, Port-Bouët",gps:[-3.842034,5.281612],acces:{gps:[-3.858901,5.23754],d:"Itinéraire jusqu’au dépôt Yassine, puis suis les flèches AS Chronos. La piste proposée ensuite par Google Maps n’existe pas."},prix:"35 000 FCFA par équipe",prix2:"45 000 FCFA",limite:"2027-06-02",paye:"Wave ou Orange Money",site:"https://aschronos.com/Evenements?c=vtt-relais-2027",type:"reprise",ordre:9,infos:`AS Chronos
+Chaque coéquipier fait une boucle puis passe le relais
+Distances et horaires à venir
+Téléphone : 07 49 55 13 27 ou 07 07 20 15 93`},trailracines:{long:!0,logo:!0,nom:"Trail des Racines",date:"2027-06-20",lieu:"Tchinchébé",type:"course",ordre:9,site:"https://www.ivoiretrail.com/events/62",ouvre:"Inscriptions annoncées pour bientôt",affiche:"affiches/trail-racines.webp",infos:`Manche 3 sur 6 du championnat Ivoire Trail 2027
+Organisé par Ivoire Trail
+Distances et prix 2027 pas encore publiés
+Inscriptions annoncées pour bientôt
+WhatsApp : 07 03 54 54 54`,heure:"08:00"},trailindependance:{long:!0,logo:!0,nom:"Trail de l’Indépendance",date:"2027-08-08",lieu:"Sahué",type:"course",ordre:9,site:"https://www.ivoiretrail.com/events/63",ouvre:"Inscriptions annoncées pour bientôt",affiche:"affiches/trail-independance.webp",infos:`Manche 4 sur 6 du championnat Ivoire Trail 2027
+Points doublés
+Organisé par Ivoire Trail
+Distances et prix 2027 pas encore publiés
+Inscriptions annoncées pour bientôt
+WhatsApp : 07 03 54 54 54`,heure:"08:00"},trailendurance:{long:!0,logo:!0,nom:"Trail de l’Endurance",date:"2027-10-17",lieu:"Azaguié Blida",type:"course",ordre:9,site:"https://www.ivoiretrail.com/events/64",ouvre:"Inscriptions annoncées pour bientôt",affiche:"affiches/trail-endurance.webp",infos:`Manche 5 sur 6 du championnat Ivoire Trail 2027
+Organisé par Ivoire Trail
+Distances et prix 2027 pas encore publiés
+Inscriptions annoncées pour bientôt
+WhatsApp : 07 03 54 54 54`,heure:"08:00"},grandefinale:{long:!0,logo:!0,nom:"La Grande Finale, Ivoire Trail",date:"2027-12-05",lieu:"Assinie",type:"course",ordre:9,site:"https://www.ivoiretrail.com/events/65",ouvre:"Inscriptions annoncées pour bientôt",affiche:"affiches/trail-grande-finale.webp",infos:`Manche 6 sur 6 du championnat Ivoire Trail 2027
+Organisé par Ivoire Trail
+Distances et prix 2027 pas encore publiés
+Inscriptions annoncées pour bientôt
+WhatsApp : 07 03 54 54 54`,heure:"08:00"}}),window.BB_EV_A_CONFIRMER=[{nom:"Kaydan Marathon international d’Abidjan",derniere:"29 novembre 2026",lieu:"Abidjan",quoi:"5, 10, 21,1 et 42,195 km",source:"https://rti.info/des-milliers-de-coureurs-envahissent-les-rues-dabidjan-pour-la-22e-edition-du-kaydan-marathon-international/"},{nom:"7.5 KM de Côte d’Ivoire",derniere:"14 novembre 2026",lieu:"Plateau, Abidjan",quoi:"Course pour les entreprises, marche de 5 km ouverte à tous",source:"https://blog.iambeezy.app/fr/7-5-km-cote-d-ivoire-course-entreprises-plateau-abidjan/"},{nom:"La 125 / La 250 AS Chronos",derniere:"27 septembre 2026",lieu:"Mondoukou",quoi:"Vélo de route, 125 ou 250 km",source:"https://aschronos.com/Evenements?c=la-250-2026"},{nom:"Marathon de la paix",derniere:"14 novembre 2026",lieu:"San-Pédro",quoi:"10 km, dès 16 ans",source:"https://blog.iambeezy.app/fr/marathon-de-la-paix-san-pedro-10-km-inscription-parcours-cote-d-ivoire/"},{nom:"Marathon des femmes (Mafemci)",derniere:"2026",lieu:"Abobo, puis Korhogo",quoi:"Femmes, 5 et 10 km à Abobo",source:"https://fr.allafrica.com/stories/202601140431.html"},{nom:"LCTL, tennis amateurs",derniere:"du 23 février au 6 mars 2026",lieu:"Abidjan",quoi:"Tournoi amateurs",source:"https://www.fitennis.ci/"}];

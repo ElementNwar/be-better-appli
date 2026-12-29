@@ -1,0 +1,99 @@
+(()=>{let base=null,vite=null,tout=null,mien=()=>[];const net=s=>" "+String(s).toLowerCase().replace(/œ/g,"oe").replace(/æ/g,"ae").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9%./ ]/g," ").replace(/([a-z]{3,})[sx](?![a-z])/g,"$1").replace(/ +/g," ").trim()+" ",VIDE=new Set("de du des d la le les l au aux a en un une mon ma mes ton avec sur pour j ai mange bu pris prend et dan puis moi tre bien bon bonne frai fraiche chaud chaude maison petit petite grand grande gros grosse environ peu normal normale moyen moyenne ce cette".split(" ")),mots=s=>net(s).trim().split(" ").filter(x=>x&&!VIDE.has(x)&&!/^[.%/]+$/.test(x)),QUAL=/^(grille|braise|frit|frite|cuit|cuite|bouilli|bouillie|roti|rotie|saute|sautee|nature|sauce|epice|epicee|sucre|sucree|sale|salee|vapeur|leger|legere|complet|local|locale|ivoirien|ivoirienne|africain|africaine)$/,PLATS=`tacos,taco,french tacos,tacos francais,o tacos,tacos mexicain|Tacos (viande, frites, sauce fromagère)|277|9|410|410|410/490/830|c
+burger poulet,chicken burger,burger de poulet,hamburger poulet,crispy burger|Burger au poulet|249|12.7|200|200||c
+fish burger,burger poisson,burger de poisson|Burger au poisson|263|12.2|200|200||c
+double burger,double cheeseburger,double cheese,double hamburger|Double cheeseburger|290|15.5|220|220||c
+pizza reine,pizza royale,pizza regina,pizza jambon champignon|Pizza jambon, fromage, champignons|208|9.5|300|100||c
+pizza fromage,pizza 4 fromages,pizza quatre fromages|Pizza aux fromages|269|11.2|300|100||c
+pizza margherita,pizza margarita,pizza marguerite|Pizza margherita|224|8.6|300|100||c
+pizza pepperoni,pizza chorizo,pizza salami|Pizza au chorizo ou salami|236|9.9|300|100||c
+pizza viande,pizza boeuf,pizza bolognaise,pizza viande hachee,pizza orientale,pizza merguez|Pizza à la viande|214|9.7|300|100||c
+pizza thon,pizza fruit de mer,pizza crevette,pizza poisson|Pizza aux fruits de mer|215|9.7|300|100||c
+pizza vegetarienne,pizza legume,pizza saison|Pizza aux légumes|206|7.6|300|100||c
+pizza,pizza poulet|Pizza|234|10|300|100||c
+calzone,pizza calzone|Calzone jambon-fromage|228|10.7|350|350||c
+chawarma,shawarma,chawarma poulet,chawarma viande,chawarma boeuf,shawarma poulet,shawarma viande,kebab,kebab poulet,kebab viande,doner,doner kebab,durum,sandwich grec,sandwich kebab|Chawarma ou kebab|232|15.2|300|300||c
+wrap,wrap poulet|Wrap au poulet et crudités|222|9.6|200|200||c
+fajita,fajita poulet|Fajita au poulet|158|12.7|200|200||c
+burrito,burrito boeuf,burrito poulet|Burrito au bœuf|170|8|250|250||c
+quesadilla,quesadilla poulet|Quesadilla au fromage|353|15|120|120||r
+hot dog|Hot-dog|278|10.9|150|150||c
+nugget,nugget poulet,nugget de poulet|Nuggets de poulet|247|13.1|120|20||c
+tender,tender poulet,tender de poulet,bucket,bucket poulet,bucket tender,bucket de poulet|Poulet pané en morceaux|247|13.1|200|40||c
+chicken wing,wing,hot wing,aile de poulet,aileron,aileron de poulet|Ailes de poulet|247|23.8|120|35||c
+cordon bleu|Cordon bleu|226|14|120|120||c
+croque monsieur|Croque-monsieur|253|10.6|150|150||c
+croque madame|Croque-madame|261|13.7|200|200||c
+panini,panini poulet,panini viande,panini thon,panini jambon,panini fromage|Panini|237|14.2|200|200||c
+sandwich viande hachee,sandwich viande,sandwich steak,sandwich boeuf,sandwich brochette,pain viande|Sandwich à la viande hachée|292|14.2|240|240||r
+sandwich omelette,sandwich oeuf|Sandwich à l’omelette|242|11|245|245||r
+sandwich avocat|Sandwich à l’avocat|250|5.3|225|225||r
+sandwich haricot|Sandwich aux haricots|192|7.5|275|275||r
+tartine,tartine de pain|Tartine de pain|287|8.3|60|30||c
+sushi,maki,california roll,california|Sushi ou maki|171|6.7|200|25||c
+poke bowl,poke,pokebowl|Poke bowl au saumon|142|6.4|450|450||r
+ramen|Ramen (bol complet)|95|7|550|550||r
+pad thai|Pad thaï|152|8.3|350|0||o
+riz cantonais,riz saute,riz saute poulet,riz saute boeuf,riz saute legume,riz saute crevette,riz saute oeuf,riz frit|Riz sauté ou cantonais|164|5.5|300|0||c
+nouille sautee,nouille sautee poulet,nouille sautee boeuf,nouille sautee legume,nouille sautee crevette,nouille chinoise,chow mein|Nouilles sautées|140|4.8|300|0||c
+carbonara,pate carbonara,spaghetti carbonara,pate a la carbonara|Pâtes à la carbonara|161|5.9|350|0||c
+gratin de pate,gratin pate|Gratin de pâtes|179|7.1|300|0||c
+gratin dauphinois,gratin de pomme de terre|Gratin dauphinois|113|3.4|250|0||c
+puree,puree de pomme de terre|Purée de pomme de terre|96.8|2.1|250|0||c
+hachi parmentier,parmentier|Hachis parmentier|138|6|300|0||c
+salade cesar,salade cesar poulet|Salade César au poulet|151|8.1|250|0||c
+salade composee,salade poulet,salade de poulet|Salade composée, poulet et fromage|150|7.1|250|0||c
+salade de pate,salade pate|Salade de pâtes|160|6.2|250|0||c
+salade de riz,salade riz|Salade de riz au thon|145|5.1|250|0||c
+salade de thon,salade thon|Salade de thon et légumes|117|9.2|250|0||c
+salade de pomme de terre,salade pomme de terre|Salade de pommes de terre|127|2.7|250|0||c
+taboule|Taboulé|179|4.9|200|0||c
+couscou poulet,couscou viande,couscou boeuf,couscou mouton,couscou merguez,couscou boulette,couscou legume viande|Couscous à la viande|128|7.6|400|0||c
+couscou royal|Couscous royal|132|7.7|400|0||c
+tajine,tajine poulet,tajine de poulet|Tajine de poulet|127|7.5|350|0||c
+tajine mouton,tajine de mouton,tajine agneau|Tajine de mouton|131|12.8|350|0||c
+paella|Paella|148|7.9|350|0||c
+risotto|Risotto|195|5.7|300|0||c
+chili con carne,chili|Chili con carne|118|7.1|350|0||c
+curry de poulet,poulet curry,poulet au curry,poulet coco,poulet lait de coco|Poulet au curry et au lait de coco|125|10.6|300|0||c
+poulet dg|Poulet DG|134|7|350|0||o
+boulette de viande,boulette viande,boulette boeuf,boulette de boeuf,boulette|Boulettes de bœuf|217|18.5|120|30||c
+falafel|Falafels|252|8.2|120|20||c
+friand,friand viande,feuillete viande,chausson viande,empanada|Friand à la viande|354|9.6|120|120||c
+friand fromage,feuillete fromage|Friand au fromage|302|8.2|120|120||c
+poisson pane,poisson pane frit|Poisson pané|194|11.9|150|30||c
+fish and chip,fish chip,fish & chip|Poisson pané et frites|226|7.6|300|0||r
+soupe,soupe de legume,soupe legume,veloute,potage|Soupe de légumes|36.8|0.8|300|0||c
+soupe de poisson,soupe poisson|Soupe de poisson|50|4.1|350|0||c
+soupe de poulet,soupe poulet|Soupe au poulet et légumes|30.8|3.1|350|0||c
+pepe soupe,pepper soup,pepe soup,soupe de cabri,soupe cabri,soupe de viande,soupe viande,soupe de boeuf,soupe de mouton,soupe tripe|Soupe de viande|56|10.3|450|0||r
+ragout pomme de terre,ragout de pomme de terre|Ragoût de pommes de terre à la viande|114|9|400|0||r
+ragout igname,ragout d igname|Ragoût d’igname à la viande|126|8|450|0||r
+ndole|Ndolé à la viande|175|12.1|300|0||r
+beignet haricot,beignet de haricot,accra haricot,accra de haricot,accra niebe,akara|Beignets de haricots|200|6.2|100|30||r
+brochette de poulet,brochette poulet|Brochette de poulet|195|24|120|60||r
+brochette de mouton,brochette mouton,brochette agneau|Brochette de mouton|193|28.5|120|60||c
+suya|Suya (brochettes de bœuf)|157.7|26.5|150|60||r
+porc braise,porc grille,cote de porc,cotelette de porc|Porc grillé (côte)|211|29.6|150|0||c
+travers de porc,rib,spare rib|Travers de porc braisés|332|23.1|150|0||c
+oeuf brouille|Œufs brouillés|167|11.9|120|60||c
+crepe nutella,crepe au nutella,crepe chocolat|Crêpe à la pâte à tartiner|322|6|90|90||r
+gaufre|Gaufre|301|8|80|80||c
+pancake|Pancake|358|5.5|80|40||c
+donut|Donut|404|7.2|60|60||c
+muffin|Muffin|444|5.6|80|80||c
+brownie|Brownie|458|5.9|50|50||c
+cheesecake|Cheesecake|337|5.4|100|100||c
+tarte aux pomme,tarte pomme,tarte aux fruit|Tarte aux pommes|245|1.8|100|100||c
+cake,gateau|Gâteau|410|5.5|80|80||c
+gateau chocolat,gateau au chocolat|Gâteau au chocolat|445|5.9|80|80||c
+milkshake,milk shake,frappe|Milkshake|126|3.4|300|300||c
+smoothie|Smoothie|60.2|0.6|250|250||c
+glace,sundae,mcflurry,glace italienne|Glace|191|2.5|100|60||c
+pop corn,popcorn|Pop-corn salé|477|8.3|30|0||c
+potatoe,frite au four|Potatoes ou frites au four|213|3.8|150|0||c
+nacho,tortilla chip|Nachos (chips de maïs)|488|6.1|60|0||c
+quiche,quiche lorraine|Quiche lorraine|269|8.4|150|150||c
+riz gras,riz au gras,tchep,tieb,thieb,jollof,jollof rice,riz jollof|Riz gras au poisson|159|5.8|400|0||r
+foufou,fufu|Foufou|163.8|0.8|300|0||r`.split(`
+`).map(l=>{const x=l.split("|");return{a:x[0].split(","),f:{n:x[1],k:+x[2],p:+x[3],pr:+x[4],u:+x[5],s:"L",...x[6]?{tl:x[6].split("/").map(Number)}:{}}}}),COMPLET=/^(Tacos|Pizza|Calzone|Hamburger|Cheeseburger|Double|Burger|Chawarma|Wrap|Fajita|Burrito|Quesadilla|Hot-dog|Panini|Croque|Sandwich|Nem|Samoussa|Salade composée|Salade de|Salade César|Lasagnes|Quiche|Couscous (à|royal)|Friand|Boulettes|Gratin|Sushi|Poke|Ramen|Pad|Riz sauté|Nouilles sautées|Paella|Risotto|Soupe|Brochette de)/,ACOTE=/^(Frites|Potatoes|Alloco|Attiéké|Chips|Salade verte|Cola|Sprite|Soda|Jus|Eau|Bissap|Gnama|Tomi|Bière|Nectar|Thé|Café|Lait|Boisson|Glace|Milkshake|Yaourt|Riz|Pain|Demi)/,attend=()=>new Promise(r=>setTimeout(r)),ligne=l=>{const x=l.split("|");return x[0]=="L"?{n:x[2],k:+x[3],p:+x[4],pr:+x[5],u:+x[6],s:"L"}:{n:x[1],k:+x[2],p:+x[3],pr:+x[4]||0,u:0,s:x[0]}};function charge(){return base||=fetch("aliments.txt").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const L=t.split(`
+`).filter(l=>/^[LCP]\|/.test(l));vite=PLATS.flatMap(({a,f})=>a.map(z=>({m:mots(z),f})));const VU=new Set(vite.map(x=>x.m.join(" ")));for(const l of L){if(l[0]!="L")break;const x=l.split("|"),f=ligne(l);for(const a of[...x[1].split(","),x[2]]){const m=mots(a);m.length&&!VU.has(m.join(" "))&&vite.push({m,f})}}return vite.sort((a,b)=>b.m.length-a.m.length),L}).catch(e=>{throw base=null,e})}async function entiere(){if(tout)return tout;const L=await charge(),N=[];for(let i=0;i<L.length;i++){const l=L[i];N.push(net(l[0]=="L"?l.split("|")[2]:l.slice(2,l.indexOf("|",2)))),i%6e3==5999&&await attend()}return tout={L,N}}async function cherche(q,max=8,strict){var _a;const T=mots(q);if(!T.length)return[];const{L,N}=await entiere(),R=[];for(let i=0;i<N.length;i++){const n=N[i];let k=0,e=0;for(const t of T){if(n.indexOf(" "+t)<0)break;if(k++,n.includes(" "+t+" "))e++;else if(t.length<4)break}if(k<T.length||strict&&e<k)continue;const W=n.trim().split(" ").filter(x=>!VIDE.has(x)),s=L[i][0];let c=W.length-T.length+(s=="L"?-1:s=="C"?0:T.length<2?3:1.5);for(const t of T)W.includes(t)||(c+=4);W[0]!=T[0]&&!((_a=W[0])!=null&&_a.startsWith(T[0]))&&(c+=2),/ (cru|crue|sec|seche|deshydrate|lyophilise|poudre) /.test(n)&&!T.some(t=>/^(cru|sec|poudre|seche)/.test(t))&&(c+=3),R.push([c,i])}R.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const O=[],V=new Set;for(const[c,i]of R){const f=ligne(L[i]),z=net(f.n);if(!V.has(z)&&(V.add(z),O.push(f),O.length>=max))break}return O}const NB={un:1,une:1,deux:2,troi:3,quatre:4,cinq:5,six:6,si:6,sept:7,huit:8,neuf:9,dix:10,di:10,douze:12,demi:.5,demie:.5,quelque:3,quart:.25,moitie:.5},TL={s:-1,m:0,l:1,xl:2,xxl:2,double:1,triple:2},UN=[[/^(kg|kilo|kilogramme)$/,1e3],[/^(g|gr|gramme)$/,1],[/^ml$/,1,1],[/^cl$/,10,1],[/^(l|litre)$/,1e3,1],[/^(cas|cs|soupe)$/,15],[/^(cac|cc|cafe)$/,5],[/^verre$/,200,1],[/^bol$/,350],[/^tasse$/,200],[/^poignee$/,30],[/^canette$/,330,1],[/^bouteille$/,500,1],[/^louche$/,100],[/^(assiette|plat|portion|sachet|boite|ration)$/,0],[/^(tranche|part|morceau|boule|pot|barre|carre|cuisse|unite|piece)$/,-1]],TAILLE={petit:.7,petite:.7,grand:1.4,grande:1.4,gros:1.4,gro:1.4,grosse:1.4},PIECE={tranche:30,morceau:80,boule:150,pot:125,barre:40,carre:5,unite:100,piece:100};function quantite(s){let w=net(s.replace(/½/g," 1/2 ").replace(/1\/2/g," demi ").replace(/1\/4/g," quart ").replace(/(\d)([a-zA-Z])/g,"$1 $2").replace(/\d+([.,]\d+)?\s*%/g," ").replace(/c(uill?[eè]res?)?\.?\s*[àa]\s*(s(oupe)?|c(af[eé])?)\b\.?/gi,(_,a,b)=>/^s/i.test(b)?" cas ":" cac ")).trim().split(" ").filter(Boolean),q=null,u=null,ml=0,t=1,pi=0,mot="",fin=!1;w=w.map(x=>/^\d+(\.\d+)?$/.test(x)?x:x.replace(/[./]/g," ").trim()).join(" ").split(" ").filter(Boolean);const r=[];for(let i=0;i<w.length;i++){const x=w[i],a=w[i-1],b=w[i+1];if(/^\d+(\.\d+)?$/.test(x)&&q==null){q=+x,fin=r.length>0;continue}if(TAILLE[x]&&!/^(poi|beurre|suisse|four|dejeuner|pois)$/.test(b||"")){t=TAILLE[x];continue}if(NB[x]!=null&&(q==null||x[0]=="d"&&x.startsWith("demi"))&&(b||x.startsWith("demi"))){q=x.startsWith("demi")&&q!=null&&a=="et"?q+.5:NB[x],x=="demi"&&b=="baguette"&&(q=null,r.push(x));continue}const U=UN.find(y=>y[0].test(x));if(U&&u==null&&!(x=="cafe"||x=="soupe")&&(b||r.length)&&!(x=="cuisse"||x=="l"&&q==null||x=="plat"&&q==null)){mot=x,U[1]<0?(pi=1,u=0):u=U[1],ml=U[2]||0;continue}r.push(x)}return{q,u,ml,t,pi,mot,fin,r:r.join(" ")}}const liquide=n=>/^(jus|nectar|eau|youki|malta|candia|bissap|gnama|tomi|cola|soda|sprite|biere|vin|cafe|the|boisson|coca|lait(?! (en poudre|concentre)))/.test(net(n).trim());function grammes(f,Q){const pou=/poudre|cacao|whey/i.test(f.n),pr=f.pr||f.u||(liquide(f.n)?250:100);let g,ap=0;if(f.tl&&Q.z!=null&&!(Q.u>1))return g=(Q.q??1)*(Q.z<0?Math.round(f.tl[0]*.7):f.tl[Q.z]),{g:Math.min(3e3,g),ap:0};if(Q.pi&&Q.mot=="part"&&!/^(Pizza|Gâteau|Quiche|Tarte)/.test(f.n)&&(Q={...Q,pi:0,u:0}),!f.tl&&Q.z&&(Q={...Q,t:Q.z<0?.7:1.4}),Q.pi)g=(Q.q??1)*((Q.mot=="tranche"&&f.u&&f.u<=60||Q.mot=="part")&&f.u?f.u:Q.mot=="part"?100:PIECE[Q.mot]&&!(f.u&&Q.mot!="tranche")?PIECE[Q.mot]:f.u||PIECE[Q.mot]||100);else if(Q.u>0){const cu=Q.mot=="cas"||Q.mot=="cac";g=(Q.q??1)*Q.u*(cu&&pou?.55:cu&&/huile/i.test(f.n)?.67:1),Q.u==1&&Q.q==null&&(g=pr,ap=1),Q.mot=="bouteille"&&(ap=1)}else if(Q.u===0)g=(Q.q??1)*pr;else if(Q.q!=null){const u=f.u||(/biscuit|cookie|oreo/i.test(f.n)?12:0);g=Q.q>=20?Q.q:Q.q*(/^Pizza/.test(f.n)?pr:u||pr),!u&&Q.q<20&&f.s!="L"&&f.s!="M"&&(ap=1)}else g=pr,ap=1;return(ap||Q.u===0||Q.pi||Q.u==null&&Q.q<20||["verre","bol","tasse","canette","bouteille"].includes(Q.mot))&&(g*=Q.t),Q.t!=1&&Q.q==null&&(ap=0),{g:Math.max(1,Math.min(3e3,Math.round(g))),ap}}const lev=(a,b,m)=>{if(Math.abs(a.length-b.length)>m)return 9;let P=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const C=[i];for(let j=1;j<=b.length;j++)C[j]=Math.min(P[j]+1,C[j-1]+1,P[j-1]+(a[i-1]!=b[j-1]));P=C}return P.at(-1)},courants=()=>[...mien().map(f=>({m:mots(f.n),f:{pr:100,u:0,s:"M",...f}})).filter(x=>x.m.length),...vite].sort((a,b)=>b.m.length-a.m.length||(a.f.s=="M"?-1:0)-(b.f.s=="M"?-1:0));function couvre(T,V){const O=[];let r=T.slice();for(;;){let b=null;for(const x of V){const n=x.m.length;if(b)break;for(let i=0;i+n<=r.length;i++)if(x.m.every((t,j)=>r[i+j]==t)){b={x,i,n};break}}if(!b)break;O.push([b.x.f,b.i,r.slice(b.i,b.i+b.n).join(" ")]),r.splice(b.i,b.n,"|")}return{O:O.sort((a,b)=>T.indexOf(a[2].split(" ")[0])-T.indexOf(b[2].split(" ")[0])),r:r.filter(x=>x!="|")}}async function morceau(s){let z=null;/\b(o\s?.?tacos|tacos?|pizzas?|burgers?|menus?|frites?|kebabs?|chawarmas?|milk ?shakes?)\b/i.test(s)&&(s=s.replace(/\b(?:taille |format )?(x{0,2}l|m|s)\b(?!['’])/i,(_,a)=>(z=TL[a.toLowerCase()]," ")).replace(/\b(double|triple|deux|trois|[123])\s+viandes?\b/i,(_,a)=>(z={1:0,2:1,3:2,deux:1,trois:2}[a.toLowerCase()]??TL[a.toLowerCase()]," ")));const Q=quantite(s),V=courants();z==null&&Q.q==null&&Q.t!=1&&/\btacos?\b/i.test(s)&&(z=Q.t<1?-1:/tres|enorme|geant/.test(net(s))?2:1),z!=null&&(Q.z=z);let T=mots(Q.r);if(!T.length)return{L:[],X:[]};const sort=(F0,X=[])=>{let F=F0;const c=F.find(x=>COMPLET.test(x[0].n)&&x[0].s=="L");return c&&(F=F.filter(x=>x==c||ACOTE.test(x[0].n)||x[0].s=="M"),Q.fin&&F.length==1&&(Q.fin=!1)),{L:F.map(([f,m],i)=>{const G=grammes(f,i!=(Q.fin?F.length-1:0)?{q:null,u:null,t:1}:Q);return{n:f.n,k:f.k,p:f.p,pr:f.pr||f.u||(liquide(f.n)?250:100),s:f.s,m:m||f.n,ml:liquide(f.n)?1:0,...f.tl?{tl:f.tl}:{},...G}}),X}};let C=couvre(T,V);if(C.r.join()=="gainer")return{...sort(C.O.map(x=>[x[0],x[2]])),X:["gainer"]};if(!C.r.length)return sort(C.O.map(x=>[x[0],x[2]]));let B=await cherche(T.join(" "),1,1);if(B.length)return sort([[B[0],T.join(" ")]]);const VO=[...new Set(V.flatMap(x=>x.m))].filter(x=>x.length>3);let ch=0;const T2=T.map(t=>{if(t.length<4||QUAL.test(t)||!C.r.includes(t))return t;const m=t.length>6?2:1;let b=t,d=m+1;for(const v of VO){const e=lev(t,v,m);e<d&&v[0]==t[0]&&(d=e,b=v)}return b!=t&&(ch=1),b});if(ch){const C2=couvre(T2,V);if(C2.r.length<C.r.length&&(C=C2,!C.r.length))return sort(C.O.map(x=>[x[0],x[2]]))}const O=C.O.map(x=>[x[0],x[2]]);return C.r.length&&(B=C.r.every(x=>QUAL.test(x))?[]:await cherche(C.r.join(" "),1,1),B.length&&C.r.join("").length>3)?sort([...O,[B[0],C.r.join(" ")]]):O.length?sort(O,C.r.filter(x=>x.length>2&&!QUAL.test(x))):{L:[],X:[s.trim()]}}async function lit(t){await charge();const P=String(t||"").replace(/\b(?:4|quatre) (fromages?|saisons?)\b/gi,"$1").replace(/\bmenu\s+((?:\S+\s+)?(?:tacos?|burger|hamburger|cheeseburger|kebab|chawarma|nuggets?|panini|sandwich|wrap|poulet))\b/gi,"$1, frites, soda").replace(/(\d),(\d)/g,"$1.$2").replace(/\bet (demie?)\b/gi,"~$1").split(/[,;+&\n]|\.(?:\s|$)|\s(?:et|avec|puis|plus|ainsi que)\s/i).map(s=>s.replace(/~/g," et ")).filter(s=>s.trim()),L=[],X=[];for(const s of P){const r=await morceau(s);L.push(...r.L),X.push(...r.X)}return{L,X}}const total=L=>({kcal:Math.round(L.reduce((a,x)=>a+x.g*x.k/100,0)),prot:Math.round(L.reduce((a,x)=>a+x.g*x.p/100,0))});async function estime(t){const r=await lit(t);if(!r.L.length||r.X.length)throw new Error("inconnu");return{aliments:r.L.map(x=>({nom:x.n,g:x.g,kcal100:x.k,prot100:x.p}))}}async function voisins(x){const a=await cherche(x.m,9),b=a.length<6?await cherche(mots(x.m)[0]||"",9):[],V=new Set([net(x.n)]),O=[];for(const f of[...a,...b])V.has(net(f.n))||(V.add(net(f.n)),O.push(f));return O.slice(0,8)}window.BB_REPAS={charge,lit,cherche,total,estime,voisins,liquide,perso:f=>{mien=f},net}})();
